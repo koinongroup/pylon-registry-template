@@ -9,10 +9,10 @@ This template includes two Rust programs:
 - `registry` stores station registrations and provides the REST API.
 - `requester` calls that API from the command line.
 
-The registry uses the public [Pylon SDK](https://github.com/synestheticsystems/pylon-sdk)
+The registry uses the public [Pylon SDK](https://github.com/koinongroup/pylon-sdk)
 at a fixed commit. Your application supplies its own user interface and sign-in flow.
 For application-to-Pylon connections without a registry, use the SDK’s
-[direct sender](https://github.com/synestheticsystems/pylon-sdk/tree/main/pylon/sender).
+[direct sender](https://github.com/koinongroup/pylon-sdk/tree/main/pylon/sender).
 
 ## Generate and check
 
@@ -21,7 +21,7 @@ requires a C compiler, pkg-config and OpenSSL development headers.
 
 ```sh
 cargo install cargo-generate --locked
-cargo generate --git https://github.com/synestheticsystems/pylon-registry-template --name my-registry
+cargo generate --git https://github.com/koinongroup/pylon-registry-template --name my-registry
 cd my-registry
 cargo build --locked
 python3 scripts/init.py
@@ -171,5 +171,5 @@ clients that require tenant isolation.
 
 Token replay memory does not survive a registry restart, and connection admission has
 no global rate limit. Apply network access controls and rate limits appropriate to your
-installation. See the SDK’s [registry settings and limits](https://github.com/synestheticsystems/pylon-sdk#registry-settings-and-limits)
+installation. See the SDK’s [registry settings and limits](https://github.com/koinongroup/pylon-sdk#registry-settings-and-limits)
 for details.
