@@ -14,13 +14,22 @@ at a fixed commit. Your application supplies its own user interface and sign-in 
 For application-to-Pylon connections without a registry, use the SDK’s
 [direct sender](https://github.com/koinongroup/pylon-sdk/tree/main/pylon/sender).
 
+## Protocol and storage
+
+The registry and station exchange signed Ankurah Streams over `koinon/pylon/3`.
+Use a station build that supports station event version 3. The registry publishes
+that value as `station_event_version` in `/.well-known/koinon-pylon`.
+
+Start with an empty SQLite or Postgres database. Keep that database and the keys
+generated below across restarts.
+
 ## Generate and check
 
 Install Rust 1.99.1 or newer, Python 3, OpenSSL and cargo-generate. On Linux, building
 requires a C compiler, pkg-config and OpenSSL development headers.
 
 ```sh
-cargo install cargo-generate --locked
+cargo install cargo-generate --version 0.26.0 --locked
 cargo generate --git https://github.com/koinongroup/pylon-registry-template --name my-registry
 cd my-registry
 cargo build --locked

@@ -7,7 +7,7 @@ with urllib.request.urlopen(public + '/health') as r:
     assert r.status == 200
 with urllib.request.urlopen(public + '/.well-known/koinon-pylon') as r:
     discovery = json.load(r)
-assert discovery['station_event_version'] == 2
+assert discovery['station_event_version'] == 3
 assert discovery['principal'] and discovery['applications'] and discovery['endpoint_id']
 for base, status in [(public, 404), (internal, 401)]:
     try:
@@ -15,4 +15,4 @@ for base, status in [(public, 404), (internal, 401)]:
         raise AssertionError('unauthenticated API unexpectedly succeeded')
     except urllib.error.HTTPError as e:
         assert e.code == status, (base, e.code)
-print('PASS: v2 discovery, health, public API isolation, internal authentication')
+print('PASS: v3 discovery, health, public API isolation, internal authentication')

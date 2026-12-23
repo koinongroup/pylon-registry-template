@@ -5,7 +5,7 @@ opens Google sign-in in the system browser, then returns to the app so the perso
 approve device access. This uses OpenID Connect (OIDC): Google supplies an ID token,
 and the registry verifies it before accepting the sign-in.
 
-You need [Pylon 0.1.2 or later](https://pylon.koinon.group/), a Google Cloud project you
+You need a [Pylon](https://pylon.koinon.group/) build with station event version 3, a Google Cloud project you
 can configure, and a registry generated from the [README](../README.md#generate-and-check).
 The registry needs an HTTPS hostname and a reachable iroh connection for stations.
 
